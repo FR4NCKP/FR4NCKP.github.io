@@ -1,0 +1,9 @@
+/* Span · páginas web (privacidad y borrado de cuenta): estilo de cuaderno, igual que el juego */
+body { margin: 0; background: #F8F4EA; color: #1E293B; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; }
+h1 { font-size: 28px; line-height: 1.2; }
+h2 { font-size: 20px; margin-top: 32px; }
+a { color: #C2410C; }
+.fecha { color: #475569; }
+.app { display: flex; align-items: center; gap: 16px; }
+.app img { width: 88px; height: 88px; border-radius: 20px; }
