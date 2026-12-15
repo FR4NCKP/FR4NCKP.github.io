@@ -37,6 +37,7 @@ li::marker { color: var(--coral); font-weight: 700; }
 .enlaces { display: grid; gap: 14px; margin: 0 0 22px; }
 .enlaces a { display: block; padding: 16px 22px; border: 2.5px solid var(--tinta); border-radius: 18px; box-shadow: 4px 4px 0 var(--tinta); background: var(--coral); color: var(--tinta); font-size: 19px; font-weight: 600; text-decoration: none; }
 .enlaces a + a { background: #93C5FD; }
+.enlaces a + a + a { background: #FBBF24; }
 
 footer { max-width: 760px; margin: 0 auto; padding: 4px 20px 40px; text-align: center; color: var(--gris); font-size: 14px; }
 footer p { margin: 6px 0; }
