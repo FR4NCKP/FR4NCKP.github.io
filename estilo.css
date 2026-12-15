@@ -1,9 +1,49 @@
 /* Span · páginas web (privacidad y borrado de cuenta): estilo de cuaderno, igual que el juego */
-body { margin: 0; background: #F8F4EA; color: #1E293B; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; }
-h1 { font-size: 28px; line-height: 1.2; }
-h2 { font-size: 20px; margin-top: 32px; }
-a { color: #C2410C; }
-.fecha { color: #475569; }
-.app { display: flex; align-items: center; gap: 16px; }
-.app img { width: 88px; height: 88px; border-radius: 20px; }
+@font-face { font-family: 'Fredoka'; src: url('fredoka-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+:root { --tinta: #1E293B; --papel: #F8F4EA; --raya: #EDE6D3; --carta: #FFFDF9; --ambar: #FBBF24; --coral: #FF6B4A; --gris: #475569; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--tinta); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--papel)
+  linear-gradient(var(--raya) 1px, transparent 1px) 0 0 / 100% 28px; background-image: linear-gradient(var(--raya) 1px, transparent 1px), linear-gradient(90deg, var(--raya) 1px, transparent 1px); background-size: 28px 28px; }
+h1, h2, .marca, .indice, .enlaces, footer { font-family: 'Fredoka', system-ui, sans-serif; }
+a { color: #B93A0B; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px dashed var(--coral); outline-offset: 3px; }
+
+.top { background: linear-gradient(135deg, #FFE27A 0%, var(--ambar) 55%, #FB923C 100%); border-bottom: 3px solid var(--tinta); }
+.caja { max-width: 760px; margin: 0 auto; padding: 36px 20px; display: flex; align-items: center; gap: 22px; }
+.icono { flex: none; transform: rotate(-4deg); }
+.icono img { display: block; width: 112px; height: 112px; border: 3px solid var(--tinta); border-radius: 26px; box-shadow: 5px 5px 0 var(--tinta); }
+.marca { margin: 0; font-weight: 600; font-size: 17px; }
+.marca span { font-weight: 500; }
+h1 { margin: 2px 0 0; font-size: clamp(28px, 6vw, 42px); line-height: 1.1; font-weight: 700; }
+.fecha { display: inline-block; margin: 12px 0 0; padding: 3px 14px; border-radius: 999px; background: var(--tinta); color: #FFE9A8; font-size: 13px; font-weight: 600; }
+
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 12px; counter-reset: apartado; }
+section, .intro { background: var(--carta); border: 2.5px solid var(--tinta); border-radius: 18px; box-shadow: 4px 4px 0 var(--tinta); padding: 20px 24px; margin: 0 0 22px; }
+section { scroll-margin-top: 16px; counter-increment: apartado; }
+.intro p, section p, section ul, section ol { margin: 0 0 12px; }
+.intro > :last-child, section > :last-child { margin-bottom: 0; }
+h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 21px; line-height: 1.25; font-weight: 600; }
+h2::before { content: counter(apartado); flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 2.5px solid var(--tinta); border-radius: 50%; background: var(--ambar); font-size: 16px; font-weight: 700; }
+section:nth-of-type(3n+2) h2::before { background: #FFB4A3; }
+section:nth-of-type(3n) h2::before { background: #BFDBFE; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--coral); font-weight: 700; }
+
+.indice { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+.indice a { padding: 6px 14px; border: 2px solid var(--tinta); border-radius: 999px; background: var(--carta); color: var(--tinta); font-size: 14px; font-weight: 500; text-decoration: none; }
+.indice a:hover { background: var(--ambar); }
+.enlaces { display: grid; gap: 14px; margin: 0 0 22px; }
+.enlaces a { display: block; padding: 16px 22px; border: 2.5px solid var(--tinta); border-radius: 18px; box-shadow: 4px 4px 0 var(--tinta); background: var(--coral); color: var(--tinta); font-size: 19px; font-weight: 600; text-decoration: none; }
+.enlaces a + a { background: #93C5FD; }
+
+footer { max-width: 760px; margin: 0 auto; padding: 4px 20px 40px; text-align: center; color: var(--gris); font-size: 14px; }
+footer p { margin: 6px 0; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .caja { flex-direction: column; text-align: center; gap: 14px; padding: 28px 16px; }
+  section, .intro { padding: 16px 18px; }
+}
+@media print { body { background: #fff; } section, .intro { box-shadow: none; } .indice { display: none; } }
